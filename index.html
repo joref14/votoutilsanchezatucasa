@@ -133,6 +133,18 @@ details{min-width:0}
     <div class="count"><span id="cd-l">días para votar</span><b id="cd">–</b></div>
   </header>
 
+  <section class="card" id="resultcard">
+    <label class="lab">Así quedó el 29N frente a nuestra media (resultado provisional)</label>
+    <div class="sl" style="font-size:14px;line-height:1.5">
+      <div><span>Partido</span><span>Panel (media sin SW)</span><span>Resultado</span></div>
+      <div><span>PP</span><span>31,5 % · 128</span><span>32,5 % · 132 (+2 UPN)</span></div>
+      <div><span>PSOE</span><span>28,8 % · 116</span><span>28,9 % · 116</span></div>
+      <div><span>Vox</span><span>18,0 % · 63</span><span>16,1 % · 52</span></div>
+      <div><span>PP+Vox</span><span>191</span><span>184 (186 con UPN)</span></div>
+    </div>
+    <small>Acertamos ganador, mayoría de PP+Vox y el PSOE casi al decimal. Vox quedó casi dos puntos por debajo de las encuestas. Datos al 99,99 % escrutado; el voto exterior se cuenta del 4 al 7 de diciembre y puede mover algún escaño. Las cifras de abajo son la estimación previa a las elecciones.</small>
+  </section>
+
   <section class="card" aria-labelledby="l-prov">
     <label class="lab" for="prov" id="l-prov">Elige tu provincia y mira qué voto de la derecha sirve más</label>
     <select id="prov"></select>
@@ -439,7 +451,7 @@ const colp = k => colpv(S.prov,k);
 const Lp = k => lpv(S.prov,k);   // en Navarra el PP va junto a UPN
 const BLOCNAME = {right:'la derecha', left:'la izquierda'};
 const ELECTION = Date.UTC(2026,10,29,0,0), BAN = Date.UTC(2026,10,23,23,0);
-const banned = Date.now() >= BAN;
+const banned = false;  // veda terminada tras el 29N
 let S = {prov:'A Coruña', party:'none', bloc:'right', src:'nosw', scen:'base', view:'party'};
 try { const x = JSON.parse(localStorage.getItem('v29n2')||'{}'); Object.assign(S, x); } catch(e){}
 S.bloc = 'right';
@@ -449,6 +461,7 @@ if (h) { const p = D.provinces.find(p=>slug(p.name)===h); if (p) S.prov = p.name
 function slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z]+/g,'-')}
 
 $('cd').textContent = Math.max(0, Math.ceil((ELECTION - Date.now())/864e5));
+if (Date.now() >= ELECTION) { $('cd-l').textContent = 'elecciones celebradas'; $('cd').textContent = '29N'; }
 if (banned) { $('polls-only').hidden = true; $('ban').hidden = false; }
 
 // selectores
